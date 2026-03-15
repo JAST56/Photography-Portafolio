@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<!-- PROYECTO: Portafolio Fotográfico Personal -->
+<html lang="es">
+<head>
+  <!-- REQUISITO 1: Metas obligatorios -->
+  <meta charset="UTF-8"> <!-- charset -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- viewport -->
+  <meta name="description" content="Portafolio fotográfico personal: car meets nocturnos, Nueva York, pre-bodas y fotografía de producto."> <!-- description -->
+  <meta name="keywords" content="fotografía, portafolio, car meet, NYC, pre wedding, producto, fotógrafo profesional"> <!-- keywords -->
+  <meta name="author" content="Jastian N."> <!-- author -->
+  <title>Mi Portafolio Fotográfico</title> <!-- title -->
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body data-theme="dark">
+
+  <!-- ========================================================
+       REQUISITO 15: Elemento position:fixed visible en scroll
+       Contiene un iframe de YouTube incrustado
+  ======================================================== -->
+  <div id="fixed-preview" class="fixed-preview-widget">
+    <button id="close-preview" class="close-preview-btn" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+    <p class="fixed-label">Inspiración</p>
+    <!-- iframe de YouTube dentro del elemento fixed -->
+    <iframe
+      src="https://www.youtube.com/embed/XctfdSIgQh4?mute=1&loop=1&playlist=XctfdSIgQh4&controls=0"
+      title="Inspiración fotográfica"
+      allow="autoplay; encrypted-media"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR FIJA
+  ============================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="#inicio">
+        <span class="brand-icon"><i class="bi bi-aperture"></i></span>
+        <span class="brand-text">Jastian N.<span class="brand-dot">.</span></span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu"><ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link nav-hover-item" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link nav-hover-item" href="#sobre-mi">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link nav-hover-item" href="#galeria">Galería</a></li>
+          <li class="nav-item"><a class="nav-link nav-hover-item" href="#servicios">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link nav-hover-item" href="#contacto">Contacto</a></li>
+        </ul>
+          <div class="d-flex align-items-center ms-lg-3">
+            <button id="theme-toggle" class="btn btn-link text-decoration-none p-0">
+              <i class="bi bi-sun-fill theme-icon-light fs-5"></i>
+              <i class="bi bi-moon-fill theme-icon-dark fs-5"></i>
+            </button>
+          </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="inicio" class="hero-section d-flex align-items-center">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative z-1 text-center text-white">
+      <p class="hero-eyebrow">Fotografía & Visión Artística</p>
+      <h1 class="hero-title">Mi Portafolio<br><span class="hero-title-accent">Fotográfico</span></h1>
+      <p class="hero-subtitle">Capturando momentos únicos — desde noches de autos hasta las calles de Nueva York.<br>Cada disparo cuenta una historia.</p>
+      <div class="hero-buttons">
+        <a href="#galeria" class="btn btn-hero-primary">
+          <i class="bi bi-images me-2"></i>Ver Galería
+        </a>
+        <a href="#contacto" class="btn btn-hero-outline ms-3">
+          Contrátame
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN: SOBRE MÍ
+  ============================================================ -->
+  <section id="sobre-mi" class="section-padding sobre-mi-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-5">
+          <!-- REQUISITO 10: background-color en tarjeta de estadísticas -->
+          <div class="stats-card-wrapper">
+            <div class="stat-box" style="background-color: #0a0a0a; border: 1px solid #c8a96e;">
+              <!-- REQUISITO 7: padding y bordes visibles -->
+              <div class="stat-inner-pad" style="padding: 2rem; border: 1px dashed rgba(200,169,110,0.3);">
+                <div class="row g-4 text-center">
+                  <div class="col-6">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Años de experiencia</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Sesiones realizadas</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Especialidades</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Pasión por la foto</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- REQUISITO 4: Tabla con bordes visibles -->
+            <div class="mt-4">
+              <h6 class="table-section-title">Equipo fotográfico</h6>
+              <table class="table table-bordered equipment-table">
+                <thead>
+                  <tr>
+                    <th>Categoría</th>
+                    <th>Equipo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Cámara principal</td>
+                    <td>Canon EOS R6</td>
+                  </tr>
+                  <tr>
+                    <td>Objetivos</td>
+                    <td>24-70mm f/2.8, 85mm f/1.4</td>
+                  </tr>
+                  <tr>
+                    <td>Iluminación</td>
+                    <td>Godox AD300 Pro</td>
+                  </tr>
+                  <tr>
+                    <td>Edición</td>
+                    <td>Lightroom / Photoshop</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="sobre-content">
+            <span class="section-tag">Sobre mí</span>
+            <h2 class="section-heading">Fotógrafo apasionado<br>por la <em>luz y la historia</em></h2>
+
+            <!-- REQUISITO 9: color en párrafo -->
+            <!-- REQUISITO 12: font-size en párrafo -->
+            <p class="about-text" style="color: #b0b0b0; font-size: 1.05rem;">
+              Soy fotógrafo con más de cinco años de experiencia capturando momentos que trascienden lo ordinario. Mi trabajo abarca desde encuentros nocturnos de automóviles hasta las vibrantes calles de Nueva York, pasando por sesiones íntimas de pre-boda y fotografía artística de producto.
+            </p>
+            <p class="about-text" style="color: #b0b0b0; font-size: 1.05rem;">
+              Creo que cada imagen debe contar una historia. Mi proceso creativo combina técnica rigurosa con visión artística, buscando siempre esa fracción de segundo donde la emoción y la luz se encuentran.
+            </p>
+
+            <!-- REQUISITO 11: text-align con bordes visibles -->
+            <div class="text-quote-box" style="text-align: center; border: 1px solid #c8a96e;">
+              <em>"La fotografía es el único lenguaje que puede entenderse en todo el mundo."</em>
+              <span>— Bruno Barbey</span>
+            </div>
+
+            <!-- REQUISITO 3: Lista no ordenada -->
+            <div class="skills-list-wrapper">
+              <h6 class="list-title">Especialidades:</h6>
+              <ul class="skills-ul">
+                <li><i class="bi bi-camera-fill me-2"></i>Fotografía automotriz nocturna</li>
+                <li><i class="bi bi-geo-alt-fill me-2"></i>Fotografía urbana y de viaje</li>
+                <li><i class="bi bi-heart-fill me-2"></i>Fotografía de pre-boda</li>
+                <li><i class="bi bi-box-seam-fill me-2"></i>Fotografía de producto</li>
+              </ul>
+            </div>
+
+            <!-- REQUISITO 2: Lista ordenada -->
+            <div class="process-list-wrapper mt-3">
+              <h6 class="list-title">Mi proceso de trabajo:</h6>
+              <ol class="process-ol">
+                <li>Consulta inicial y briefing del cliente</li>
+                <li>Planificación de locación y concepto visual</li>
+                <li>Sesión fotográfica profesional</li>
+                <li>Selección y edición avanzada en Lightroom</li>
+                <li>Entrega de galería digital en alta resolución</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN: GALERÍA
+  ============================================================ -->
+  <section id="galeria" class="section-padding galeria-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">Mi trabajo</span>
+        <h2 class="section-heading">Galería <em>Fotográfica</em></h2>
+        <p class="section-subheading">Una selección de mis mejores tomas organizadas por proyecto</p>
+      </div>
+
+      <!-- Tabs de categorías -->
+      <ul class="nav gallery-tabs justify-content-center mb-5" id="galleryTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="gallery-tab-btn active" id="tab-car" data-bs-toggle="tab" data-bs-target="#car-meet" type="button" role="tab">
+            <i class="bi bi-car-front-fill me-2"></i>Car Night Meet
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="gallery-tab-btn" id="tab-nyc" data-bs-toggle="tab" data-bs-target="#nyc" type="button" role="tab">
+            <i class="bi bi-buildings-fill me-2"></i>NYC
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="gallery-tab-btn" id="tab-prewedding" data-bs-toggle="tab" data-bs-target="#pre-wedding" type="button" role="tab">
+            <i class="bi bi-heart-fill me-2"></i>Pre Wedding
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="gallery-tab-btn" id="tab-pandora" data-bs-toggle="tab" data-bs-target="#pandora" type="button" role="tab">
+            <i class="bi bi-gem me-2"></i>Pandora
+          </button>
+        </li>
+      </ul>
+
+      <!-- Contenido de tabs -->
+      <div class="tab-content" id="galleryTabContent">
+
+        <!-- ---- CAR NIGHT MEET ---- -->
+        <div class="tab-pane fade show active" id="car-meet" role="tabpanel">
+          <div class="category-intro mb-4">
+            <h3 class="cat-title">Car Night Meet</h3>
+            <p class="cat-desc">Encuentros nocturnos de autos capturados con larga exposición y luces artificiales. La adrenalina y el estilo fusionados en cada toma.</p>
+          </div>
+          
+          <div id="carMeetCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#carMeetCarousel" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
+            </div>
+            <div class="carousel-inner">
+              
+                <div class="carousel-item active">
+                  <div class="row g-3 align-items-center justify-content-center">
+                    <div class="col-lg-6 col-md-6"><div class="photo-card photo-card-large" data-img="img/fotos car night meet/1-IMG_8735.jpg" data-title="Car Night Meet #1"><img src="{{ url_for('static', filename='img/fotos car night meet/1-IMG_8735.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/1-IMG_8735.jpg') }}" alt="Car Night Meet 1" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div>
+                  </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carMeetCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carMeetCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+</div></div>
+            <div class="col-lg-3 col-md-6"><div class="photo-card" data-img="img/fotos car night meet/2-IMG_8698.jpg" data-title="Car Night Meet #2"><img src="{{ url_for('static', filename='img/fotos car night meet/2-IMG_8698.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/2-IMG_8698.jpg') }}" alt="Car Night Meet 2" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-3 col-md-6"><div class="photo-card" data-img="img/fotos car night meet/3-IMG_8697.jpg" data-title="Car Night Meet #3"><img src="{{ url_for('static', filename='img/fotos car night meet/3-IMG_8697.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/3-IMG_8697.jpg') }}" alt="Car Night Meet 3" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-3 col-md-6"><div class="photo-card" data-img="img/fotos car night meet/4-IMG_8695.jpg" data-title="Car Night Meet #4"><img src="{{ url_for('static', filename='img/fotos car night meet/4-IMG_8695.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/4-IMG_8695.jpg') }}" alt="Car Night Meet 4" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-3 col-md-6"><div class="photo-card" data-img="img/fotos car night meet/5-IMG_8681.jpg" data-title="Car Night Meet #5"><img src="{{ url_for('static', filename='img/fotos car night meet/5-IMG_8681.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/5-IMG_8681.jpg') }}" alt="Car Night Meet 5" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-6 col-md-12"><div class="photo-card photo-card-wide" data-img="img/fotos car night meet/6-IMG_8675.jpg" data-title="Car Night Meet #6"><img src="{{ url_for('static', filename='img/fotos car night meet/6-IMG_8675.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/6-IMG_8675.jpg') }}" alt="Car Night Meet 6" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card" data-img="img/fotos car night meet/7-IMG_8667.jpg" data-title="Car Night Meet #7"><img src="{{ url_for('static', filename='img/fotos car night meet/7-IMG_8667.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/7-IMG_8667.jpg') }}" alt="Car Night Meet 7" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card" data-img="img/fotos car night meet/8-IMG_8659.jpg" data-title="Car Night Meet #8"><img src="{{ url_for('static', filename='img/fotos car night meet/8-IMG_8659.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/8-IMG_8659.jpg') }}" alt="Car Night Meet 8" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card" data-img="img/fotos car night meet/9-IMG_8634.jpg" data-title="Car Night Meet #9"><img src="{{ url_for('static', filename='img/fotos car night meet/9-IMG_8634.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/9-IMG_8634.jpg') }}" alt="Car Night Meet 9" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card" data-img="img/fotos car night meet/10-IMG_8607.jpg" data-title="Car Night Meet #10"><img src="{{ url_for('static', filename='img/fotos car night meet/10-IMG_8607.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/10-IMG_8607.jpg') }}" alt="Car Night Meet 10" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card" data-img="img/fotos car night meet/11-IMG_8569.jpg" data-title="Car Night Meet #11"><img src="{{ url_for('static', filename='img/fotos car night meet/11-IMG_8569.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/11-IMG_8569.jpg') }}" alt="Car Night Meet 11" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-2 col-md-6"><div class="photo-card" data-img="img/fotos car night meet/12-IMG_8566.jpg" data-title="Car Night Meet #12"><img src="{{ url_for('static', filename='img/fotos car night meet/12-IMG_8566.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/12-IMG_8566.jpg') }}" alt="Car Night Meet 12" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-2 col-md-6"><div class="photo-card" data-img="img/fotos car night meet/13-IMG_8549.jpg" data-title="Car Night Meet #13"><img src="{{ url_for('static', filename='img/fotos car night meet/13-IMG_8549.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos car night meet/13-IMG_8549.jpg') }}" alt="Car Night Meet 13" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+          </div>
+        </div>
+
+        <!-- ---- NYC ---- -->
+        <div class="tab-pane fade" id="nyc" role="tabpanel">
+          <div class="category-intro mb-4">
+            <h3 class="cat-title">Nueva York</h3>
+            <p class="cat-desc">La ciudad que nunca duerme vista a través de mi lente. Arquitectura, personas y luz urbana en estado puro.</p>
+          </div>
+          
+          <div id="nycCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#nycCarousel" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
+            </div>
+            <div class="carousel-inner">
+              
+                <div class="carousel-item active">
+                  <div class="row g-3 align-items-center justify-content-center">
+                    <div class="col-lg-6 col-md-6"><div class="photo-card photo-card-large" data-img="img/fotos nyc/1-IMG_2607.jpg" data-title="NYC #1"><img src="{{ url_for('static', filename='img/fotos nyc/1-IMG_2607.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos nyc/1-IMG_2607.jpg') }}" alt="NYC 1" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div>
+                  </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#nycCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#nycCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+</div></div>
+            <div class="col-lg-6 col-md-6"><div class="photo-card photo-card-large" data-img="img/fotos nyc/2-IMG_2562.jpg" data-title="NYC #2"><img src="{{ url_for('static', filename='img/fotos nyc/2-IMG_2562.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos nyc/2-IMG_2562.jpg') }}" alt="NYC 2" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card" data-img="img/fotos nyc/3-IMG_2560.jpg" data-title="NYC #3"><img src="{{ url_for('static', filename='img/fotos nyc/3-IMG_2560.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos nyc/3-IMG_2560.jpg') }}" alt="NYC 3" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card" data-img="img/fotos nyc/4-IMG_1623.jpg" data-title="NYC #4"><img src="{{ url_for('static', filename='img/fotos nyc/4-IMG_1623.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos nyc/4-IMG_1623.jpg') }}" alt="NYC 4" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card" data-img="img/fotos nyc/5-IMG_1622.jpg" data-title="NYC #5"><img src="{{ url_for('static', filename='img/fotos nyc/5-IMG_1622.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos nyc/5-IMG_1622.jpg') }}" alt="NYC 5" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card" data-img="img/fotos nyc/6-IMG_1473.jpg" data-title="NYC #6"><img src="{{ url_for('static', filename='img/fotos nyc/6-IMG_1473.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos nyc/6-IMG_1473.jpg') }}" alt="NYC 6" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card" data-img="img/fotos nyc/7-IMG_1467.jpg" data-title="NYC #7"><img src="{{ url_for('static', filename='img/fotos nyc/7-IMG_1467.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos nyc/7-IMG_1467.jpg') }}" alt="NYC 7" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card" data-img="img/fotos nyc/8-IMG_1466.jpg" data-title="NYC #8"><img src="{{ url_for('static', filename='img/fotos nyc/8-IMG_1466.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos nyc/8-IMG_1466.jpg') }}" alt="NYC 8" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+          </div>
+        </div>
+
+        <!-- ---- PRE WEDDING ---- -->
+        <div class="tab-pane fade" id="pre-wedding" role="tabpanel">
+          <div class="category-intro mb-4">
+            <h3 class="cat-title">Pre Wedding — Saira &amp; Pablo</h3>
+            <p class="cat-desc">Una sesión íntima llena de amor, complicidad y emoción. Cada fotografía preserva la esencia de su historia juntos.</p>
+          </div>
+          <div class="row g-3 justify-content-center">
+            <div class="col-lg-6 col-md-6"><div class="photo-card photo-card-large" data-img="img/fotos pre wedding saira y pablo/1-IMG_3223-Enhanced-NR.jpg" data-title="Pre Wedding #1"><img src="{{ url_for('static', filename='img/fotos pre wedding saira y pablo/1-IMG_3223-Enhanced-NR.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos pre wedding saira y pablo/1-IMG_3223-Enhanced-NR.jpg') }}" alt="Pre Wedding Saira y Pablo 1" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-6 col-md-6"><div class="photo-card photo-card-large" data-img="img/fotos pre wedding saira y pablo/2-IMG_3065.jpg" data-title="Pre Wedding #2"><img src="{{ url_for('static', filename='img/fotos pre wedding saira y pablo/2-IMG_3065.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos pre wedding saira y pablo/2-IMG_3065.jpg') }}" alt="Pre Wedding Saira y Pablo 2" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-6 col-md-6"><div class="photo-card photo-card-large" data-img="img/fotos pre wedding saira y pablo/3-IMG_3040.jpg" data-title="Pre Wedding #3"><img src="{{ url_for('static', filename='img/fotos pre wedding saira y pablo/3-IMG_3040.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos pre wedding saira y pablo/3-IMG_3040.jpg') }}" alt="Pre Wedding Saira y Pablo 3" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-6 col-md-6"><div class="photo-card photo-card-large" data-img="img/fotos pre wedding saira y pablo/4-IMG_3024.jpg" data-title="Pre Wedding #4"><img src="{{ url_for('static', filename='img/fotos pre wedding saira y pablo/4-IMG_3024.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos pre wedding saira y pablo/4-IMG_3024.jpg') }}" alt="Pre Wedding Saira y Pablo 4" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+          </div>
+        </div>
+
+        <!-- ---- PANDORA ---- -->
+        <div class="tab-pane fade" id="pandora" role="tabpanel">
+          <div class="category-intro mb-4">
+            <h3 class="cat-title">Pulseras Pandora</h3>
+            <p class="cat-desc">Fotografía de producto de alta calidad para la marca Pandora. Iluminación meticulosa para realzar cada detalle y textura.</p>
+          </div>
+          <div class="row g-3 justify-content-center">
+            <div class="col-lg-4 col-md-6"><div class="photo-card photo-card-product" data-img="img/fotos pulseras pandora/1-IMG_0544.jpg" data-title="Pandora #1"><img src="{{ url_for('static', filename='img/fotos pulseras pandora/1-IMG_0544.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos pulseras pandora/1-IMG_0544.jpg') }}" alt="Pandora 1" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card photo-card-product" data-img="img/fotos pulseras pandora/2-IMG_0565.jpg" data-title="Pandora #2"><img src="{{ url_for('static', filename='img/fotos pulseras pandora/2-IMG_0565.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos pulseras pandora/2-IMG_0565.jpg') }}" alt="Pandora 2" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+            <div class="col-lg-4 col-md-6"><div class="photo-card photo-card-product" data-img="img/fotos pulseras pandora/3-IMG_0589.jpg" data-title="Pandora #3"><img src="{{ url_for('static', filename='img/fotos pulseras pandora/3-IMG_0589.jpg') }}" data-full-src="{{ url_for('static', filename='img/fotos pulseras pandora/3-IMG_0589.jpg') }}" alt="Pandora 3" loading="lazy"><div class="photo-overlay"><i class="bi bi-zoom-in"></i></div></div></div>
+          </div>
+        </div>
+
+      </div><!-- /tab-content -->
+    </div><!-- /container -->
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN: SERVICIOS
+  ============================================================ -->
+  <section id="servicios" class="section-padding servicios-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">Lo que ofrezco</span>
+        <h2 class="section-heading">Mis <em>Servicios</em></h2>
+        <p class="section-subheading">Soluciones fotográficas profesionales adaptadas a cada necesidad</p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- REQUISITO 8: margin con bordes visibles -->
+        <!-- REQUISITO 13: hover cambia color, background-color, font-size -->
+        <div class="col-lg-3 col-md-6">
+          <div class="service-card hover-effect-card" style="margin: 0.5rem; border: 1px solid rgba(200,169,110,0.2);">
+            <div class="service-icon"><i class="bi bi-camera2"></i></div>
+            <h4 class="service-title">Sesiones Fotográficas</h4>
+            <p class="service-desc">Sesiones personalizadas en locación o estudio para capturar tu esencia con luz y composición impecables.</p>
+            <span class="service-price">Desde RD$8,500</span>
+          </div>
+        </div>
+
+        <!-- REQUISITO 13: segundo hover effect -->
+        <div class="col-lg-3 col-md-6">
+          <div class="service-card hover-effect-card-2" style="margin: 0.5rem; border: 1px solid rgba(200,169,110,0.2);">
+            <div class="service-icon"><i class="bi bi-camera-video"></i></div>
+            <h4 class="service-title">Fotografía de Eventos</h4>
+            <p class="service-desc">Bodas, corporativos, fiestas y car meets. Documentación fotográfica completa de tu evento especial.</p>
+            <span class="service-price">Desde RD$15,000</span>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="service-card" style="margin: 0.5rem; border: 1px solid rgba(200,169,110,0.2);">
+            <div class="service-icon"><i class="bi bi-person-bounding-box"></i></div>
+            <h4 class="service-title">Retratos</h4>
+            <p class="service-desc">Fotografía de retrato artística y profesional. Ideal para actores, modelos, ejecutivos y perfiles sociales.</p>
+            <span class="service-price">Desde RD$6,000</span>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="service-card" style="margin: 0.5rem; border: 1px solid rgba(200,169,110,0.2);">
+            <div class="service-icon"><i class="bi bi-bag-heart"></i></div>
+            <h4 class="service-title">Fotografía de Producto</h4>
+            <p class="service-desc">Imágenes de alta calidad para e-commerce, catálogos y redes sociales. Tu producto en su mejor luz.</p>
+            <span class="service-price">Desde RD$5,000</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN: IFRAMES EDUCATIVOS (CSS Video + Mapa)
+       REQUISITO 5: iframe YouTube sobre CSS
+       REQUISITO 6: iframe Google Maps UNPHU
+  ============================================================ -->
+  <section class="section-padding iframes-section">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <span class="section-tag">Recursos &amp; Ubicación</span>
+        <h2 class="section-heading">Aprende &amp; <em>Encuéntrame</em></h2>
+      </div>
+      <div class="row g-4 align-items-stretch">
+
+        <!-- REQUISITO 5: iframe YouTube sobre CSS -->
+        <div class="col-lg-6">
+          <div class="iframe-wrapper">
+            <h5 class="iframe-title"><i class="bi bi-play-circle-fill me-2"></i>Video: Diseño con CSS</h5>
+            <p class="iframe-desc">Recurso educativo sobre CSS y diseño web moderno</p>
+            <div class="iframe-container">
+              <iframe
+                src="https://www.youtube.com/embed/1PnVor36_40"
+                title="Tutorial CSS"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- REQUISITO 6: iframe Google Maps UNPHU -->
+        <div class="col-lg-6">
+          <div class="iframe-wrapper">
+            <h5 class="iframe-title"><i class="bi bi-geo-alt-fill me-2"></i>Universidad UNPHU</h5>
+            <p class="iframe-desc">Av. John F. Kennedy, Santo Domingo, República Dominicana</p>
+            <div class="iframe-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.7530571440327!2d-69.93530358255615!3d18.47636158732447!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ea561a1e3dfbfbf%3A0x80b9c4a38e2f9bd4!2sUniversidad%20Nacional%20Pedro%20Henr%C3%ADquez%20Ure%C3%B1a%20(UNPHU)!5e0!3m2!1ses!2sdo!4v1700000000000!5m2!1ses!2sdo"
+                title="UNPHU en Google Maps"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN: CONTACTO
+  ============================================================ -->
+  <section id="contacto" class="section-padding contacto-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">Hablemos</span>
+        <h2 class="section-heading">Contacta<em>me</em></h2>
+        <p class="section-subheading">¿Tienes un proyecto en mente? Me encantaría escucharte.</p>
+      </div>
+
+      <div class="row g-5 justify-content-center">
+
+        <div class="col-lg-4">
+          <div class="contact-info-panel">
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+              <div>
+                <h6>Email</h6>
+                <p>tucorreo@email.com</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+              <div>
+                <h6>Teléfono</h6>
+                <p>+1 (809) 000-0000</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="bi bi-instagram"></i></div>
+              <div>
+                <h6>Instagram</h6>
+                <p>@tunombre_foto</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div>
+                <h6>Ubicación</h6>
+                <p>Santo Domingo, República Dominicana</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <!-- REQUISITO 14: botones que al click cambian color, background, font-size -->
+          <form class="contact-form" id="contactForm">
+            
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control custom-input" placeholder="tu@email.com">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Servicio de interés</label>
+                <select class="form-select custom-input">
+                  <option value="" disabled selected>Selecciona un servicio</option>
+                  <option>Sesiones Fotográficas</option>
+                  <option>Fotografía de Eventos</option>
+                  <option>Retratos</option>
+                  <option>Fotografía de Producto</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Mensaje</label>
+                <textarea class="form-control custom-input" rows="5" placeholder="Cuéntame sobre tu proyecto..."></textarea>
+              </div>
+              
+              <div id="contactFormSuccess" class="alert alert-success d-none mb-3" role="alert">
+                !Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.
+              </div>
+              <div id="contactFormError" class="alert alert-danger d-none mb-3" role="alert">
+                Hubo un error al enviar tu mensaje. Por favor, intenta de nuevo.
+              </div>
+<div class="col-12 d-flex gap-3">
+                <!-- REQUISITO 14: Primer botón clickeable -->
+                <button type="submit" class="btn btn-submit-main click-effect-btn" id="btn-enviar">
+                  <i class="bi bi-send-fill me-2"></i>Enviar mensaje
+                </button>
+                <!-- REQUISITO 14: Segundo botón clickeable -->
+                <button type="button" class="btn btn-submit-secondary click-effect-btn-2" id="btn-limpiar" onclick="document.getElementById('contactForm').reset()">
+                  <i class="bi bi-arrow-clockwise me-2"></i>Limpiar
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <i class="bi bi-aperture me-2"></i>Jastian N.<span class="brand-dot">.</span>
+          </div>
+          <p class="footer-tagline">Fotografía profesional con alma artística.</p>
+        </div>
+        <div class="col-lg-4 text-center">
+          <div class="footer-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="#galeria">Galería</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#contacto">Contacto</a>
+          </div>
+        </div>
+        <div class="col-lg-4 text-end">
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <p class="footer-copy text-center">© 2024 Jastian N. Fotografía. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal fade" id="photoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content lightbox-modal">
+        <button type="button" class="modal-close-btn" data-bs-dismiss="modal" aria-label="Cerrar">
+          <i class="bi bi-x-lg"></i>
+        </button>
+        <div class="modal-body p-0">
+          <img id="lightboxImg" src="" data-full-src="" alt="" class="lightbox-img">
+          <p id="lightboxTitle" class="lightbox-caption"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Script personalizado -->
+  <script src="script.js"></script>
+
+<!-- ============================================================
+     LIGHTBOX MODAL
+     REQUISITO: Implementar galería de imágenes/funcionalidad de zoom
+============================================================ -->
+<div class="modal fade" id="lightboxModal" tabindex="-1" aria-labelledby="lightboxModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content lightbox-modal">
+      <button type="button" class="btn-close modal-close-btn" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      <div class="modal-body d-flex flex-column align-items-center justify-content-center p-3">
+        <img src="" data-full-src="" class="lightbox-img img-fluid" alt="" id="lightboxImage">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
